@@ -76,5 +76,13 @@ precedence over `MQTT_BROKER_PASSWORD_FILE`. A password set in either environmen
 variable overrides the YAML `mqtt_broker.password` value. A trailing newline in a
 password file is ignored.
 
+### Docker Compose
+
+A ready-to-use example is available in [docker-compose.example.yml](docker-compose.example.yml).
+Copy it to your Raspberry as `docker-compose.yml`, put your configuration file next to it as
+`rpi2home-assistant.yaml` and launch it with `docker compose up -d`.
+Note that the `pigpiod` daemon must be running on the host (`apt install pigpiod`), because the
+container uses host networking to reach it.
+
 However please note that using Docker on a Raspberry PI is probably an overkill for this application,
 so the preferred way to save CPU is to install using a dedicated Python venv (see above).
