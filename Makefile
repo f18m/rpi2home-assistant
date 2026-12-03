@@ -59,12 +59,9 @@ raspbian_install:
 
 raspbian_enable_at_boot:
 	systemctl enable rpi2home-assistant.service
-	# this is assuming that the Debian package "pigpiod" is already installed:
-	systemctl enable pigpiod.service
 
 raspbian_start:
 	systemctl start rpi2home-assistant.service
-	systemctl start pigpiod.service
 
 raspbian_show_logs:
 	journalctl -u rpi2home-assistant

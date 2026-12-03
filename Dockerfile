@@ -26,5 +26,6 @@ COPY --from=builder /build/wheel/*.whl .
 RUN pip3 install --no-cache-dir *.whl
 
 ENV PYTHONUNBUFFERED=1
+ENV GPIOZERO_PIN_FACTORY=lgpio
 ENTRYPOINT [ "raspy2mqtt" ]
 

@@ -18,8 +18,7 @@ Just copy-paste on your raspberry each command:
 ```sh
 sudo su
 # python3-dev is needed by a dependency (rpi-gpio) which compiles native C code
-# pigpiod is a package providing the daemon that is required by the pigpio GPIO factory
-apt install git python3-venv python3-dev pigpiod
+apt install git python3-venv python3-dev
 cd /root
 git clone https://github.com/f18m/rpi2home-assistant.git
 cd rpi2home-assistant/
@@ -81,8 +80,5 @@ password file is ignored.
 A ready-to-use example is available in [docker-compose.example.yml](docker-compose.example.yml).
 Copy it to your Raspberry as `docker-compose.yml`, put your configuration file next to it as
 `rpi2home-assistant.yaml` and launch it with `docker compose up -d`.
-Note that the `pigpiod` daemon must be running on the host (`apt install pigpiod`), because the
-container uses host networking to reach it.
-
 However please note that using Docker on a Raspberry PI is probably an overkill for this application,
 so the preferred way to save CPU is to install using a dedicated Python venv (see above).

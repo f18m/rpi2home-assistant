@@ -15,7 +15,7 @@ ExecStart=/root/rpi2home-assistant-venv/bin/raspy2mqtt -c /etc/rpi2home-assistan
 
 # the following env variable is important; lack of that will result in 
 #  RuntimeError: Failed to add edge detection
-Environment="GPIOZERO_PIN_FACTORY=pigpio"
+Environment="GPIOZERO_PIN_FACTORY=lgpio"
 
 # PYTHONUNBUFFERED is important to ensure sdtout is flushed timely so "journalctl" shows logs of this service unit:
 Environment=PYTHONUNBUFFERED=1
