@@ -2,8 +2,6 @@
 # See docs/install.md ("Deploy/test with Docker") for more details.
 #
 # Prerequisites on the Raspberry host:
-#  - the "pigpiod" daemon must be installed and running ("apt install pigpiod" and
-#    "systemctl enable --now pigpiod"), since the container talks to it over localhost:9090;
 #  - a configuration file saved next to this compose file as "rpi2home-assistant.yaml"
 #    (start from https://github.com/f18m/rpi2home-assistant/blob/main/config.yaml);
 #  - if your MQTT broker requires authentication, set 'mqtt_broker.user' in the config file
@@ -21,7 +19,6 @@ services:
     # needed to access the GPIO pins and the I2C bus
     privileged: true
 
-    # host networking lets the container reach the pigpiod daemon running on the host
     network_mode: host
     hostname: ${HOSTNAME:-raspberrypi}
 
@@ -30,7 +27,7 @@ services:
       - ./rpi2home-assistant.yaml:/etc/rpi2home-assistant.yaml:ro
     environment:
       # without this, the GPIO inputs fail with "RuntimeError: Failed to add edge detection"
-      - GPIOZERO_PIN_FACTORY=pigpio
+      - GPIOZERO_PIN_FACTORY=lgpio
       # uncomment to override the broker settings of the config file:
       #- MQTT_BROKER_HOST=192.168.1.5
       #- MQTT_BROKER_PORT=1883

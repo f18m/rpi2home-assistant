@@ -137,7 +137,7 @@ def init_hardware(cfg: AppConfig):
     try:
         gpiozero.Device.ensure_pin_factory()
     except gpiozero.exc.BadPinFactory:
-        print("Unable to load a gpiozero pin factory. Typically this happens if you don't have pigpio installed.")
+        print("Unable to load a gpiozero pin factory. Typically this happens if you don't have lgpio installed.")
         print("Alternatively you can run this software for basic testing exporting the env variable DISABLE_HW.")
 
     if not cfg.sequent_microsystem_hat_enable:
