@@ -6,11 +6,18 @@
 #  SM16inpind -> https://github.com/SequentMicrosystems/16inpind-rpi/tree/main/python
 #  PyYAML ->     https://pyyaml.org/wiki/PyYAMLDocumentation
 #  gpiozero ->   https://gpiozero.readthedocs.io/en/latest/index.html
-#  DEPRECATED: RPi.GPIO ->   https://pythonhosted.org/RPIO/   (backend for gpiozero)
-#              As of March 2024, RPI.GPIO does not work anymore on latest Raspbian, see https://github.com/gpiozero/gpiozero/issues/1136
-#              So I switched to lgpio, which works on the latest kernels and does not need any daemon.
-#              (pigpio was used before, but it needs the pigpiod daemon to be running)
-#  lgpio ->      https://abyz.me.uk/lg/py_lgpio.html and https://github.com/joan2937/lg
+#  lgpio ->      https://abyz.me.uk/lg/py_lgpio.html and https://github.com/joan2937/lg and https://pypi.org/project/lgpio/
+#
+# NOTE about gpiozero & lgpio:
+# I'm generally dissatisfied with the state of GPIO libraries on the Raspberry Pi.
+# Back in 2024 I first tried RPi.RPi.GPIO (https://pythonhosted.org/RPIO/) but discovered
+# that RPI.GPIO does not work anymore on latest Raspbian, see https://github.com/gpiozero/gpiozero/issues/1136
+# I then switched to pigpio, which worked for some time but required the pigpiod daemon to be running.
+# In late 2026 I reinstalled my Raspberry with latest Raspberry Pi OS (Debian 13 based) and realized
+# that pigpio was no longer packaged and working there. 
+# So I switched to lgpio, which works on the 6.18 kernel of Debian 13 and does not need any daemon.
+# The lgpio library however does not seem to be that well-maintained and supported (see docs).
+# Let's see what the future holds for GPIO libraries on the Raspberry Pi :(
 aiomqtt==2.5.1
 sm16inpind==1.1.5
 PyYAML==6.0.4
