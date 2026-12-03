@@ -1,7 +1,8 @@
-# rpi2home-assistant
-
 [![GitHub Actions Workflow Status](https://img.shields.io/github/actions/workflow/status/f18m/rpi2home-assistant/main.yml)](https://github.com/f18m/rpi2home-assistant/actions/workflows/main.yml?query=branch%3Amain)
 [![PyPI - Version](https://img.shields.io/pypi/v/rpi2home-assistant)](https://pypi.org/project/rpi2home-assistant/)
+[![Docker Image](https://img.shields.io/badge/ghcr.io-rpi2home--assistant-blue?logo=docker)](https://github.com/f18m/rpi2home-assistant/pkgs/container/rpi2home-assistant)
+
+# rpi2home-assistant
 
 This project provides a Python daemon to **transform a [Raspberry PI](https://www.raspberrypi.com/) into a bridge between GPIO inputs/outputs and [Home Assistant](https://www.home-assistant.io/), through MQTT**.
 
