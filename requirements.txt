@@ -20,7 +20,7 @@
 # Let's see what the future holds for GPIO libraries on the Raspberry Pi :(
 aiomqtt==2.5.1
 sm16inpind==1.1.5
-PyYAML==6.0.4
+PyYAML==6.0.5
 lgpio==0.2.2.0
 gpiozero==2.0.1.post3
 schema==0.7.8
